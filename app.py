@@ -21,7 +21,6 @@ def buscar(email):
 def login(email, senha):
     """Autentica um usuário pelo email e senha."""
     usuario = usuarios.get(email)
-    if usuario:
-        # BUG: não compara a senha — autentica com qualquer senha.
+    if usuario and usuario["senha"] == senha:
         return usuario
     return None

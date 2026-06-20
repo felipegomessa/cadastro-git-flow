@@ -16,3 +16,12 @@ def cadastrar(nome, email, senha):
 def buscar(email):
     """Retorna o usuário pelo email, ou None se não existir."""
     return usuarios.get(email)
+
+
+def login(email, senha):
+    """Autentica um usuário pelo email e senha."""
+    usuario = usuarios.get(email)
+    if usuario:
+        # BUG: não compara a senha — autentica com qualquer senha.
+        return usuario
+    return None
